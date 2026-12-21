@@ -2086,6 +2086,18 @@ def pay_for_booking(
     card = Card(number=number, holder=body.holder.strip(), expiry=body.expiry, cvv=body.cvv)
     try:
         with engine.begin() as connection:
+            booking = connection.execute(text("""
+                SELECT bookings.id, bookings.student_id, bookings.room_id, bookings.status,
+                       COALESCE(bookings.amount_due, rooms.price) AS price, rooms.room_number, students.user_id
+                FROM bookings
+                JOIN students ON students.id = bookings.student_id
+                JOIN rooms ON rooms.id = bookings.room_id
+                WHERE bookings.id = :booking_id AND students.user_id = :user_id
+                FOR UPDATE OF bookings
+            """), {"booking_id": body.booking_id, "user_id": current_user["id"]}).mappings().first()
+            if booking is None:
+                raise HTTPException(status_code=404, detail="Бұл аккаунтқа тиесілі орналасу жазбасы табылмады")
+            # Serialize retries on the booking before checking the saved result.
             previous = connection.execute(text("""
                 SELECT id, student_id, booking_id, amount, status, receipt_number, card_brand, card_last4
                 FROM payments WHERE idempotency_key = :key FOR UPDATE
@@ -2104,17 +2116,6 @@ def pay_for_booking(
                     "payment_id": existing_payment["id"],
                 }
 
-            booking = connection.execute(text("""
-                SELECT bookings.id, bookings.student_id, bookings.room_id, bookings.status,
-                       COALESCE(bookings.amount_due, rooms.price) AS price, rooms.room_number, students.user_id
-                FROM bookings
-                JOIN students ON students.id = bookings.student_id
-                JOIN rooms ON rooms.id = bookings.room_id
-                WHERE bookings.id = :booking_id AND students.user_id = :user_id
-                FOR UPDATE OF bookings
-            """), {"booking_id": body.booking_id, "user_id": current_user["id"]}).mappings().first()
-            if booking is None:
-                raise HTTPException(status_code=404, detail="Бұл аккаунтқа тиесілі орналасу жазбасы табылмады")
             if booking["status"] != "active":
                 raise HTTPException(status_code=409, detail="Тек белсенді тұру кезеңі үшін төлем жасауға болады")
             if Decimal(str(booking["price"])) == 0:
