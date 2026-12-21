@@ -161,9 +161,10 @@ def test_portal_pages_dual_sessions_support_settings_and_profile(clients):
     assert any(row['id'] == announcement['id'] for row in student.get('/student/notifications/data').json()['announcements'])
     assert admin.patch(f"/admin/announcements/{announcement['id']}/visibility", json={'published': False}).status_code == 200
     assert not any(row['id'] == announcement['id'] for row in student.get('/student/notifications/data').json()['announcements'])
-    assert admin.put('/admin/portal-settings', json={'application_deadline': '2027-01-01', 'next_payment_date': '2027-02-01'}).status_code == 200
+    assert admin.put('/admin/portal-settings', json={'application_deadline': (date.today() + timedelta(days=30)).isoformat(), 'next_payment_date': '2027-02-01'}).status_code == 200
     assert student.get('/student-dashboard').json()['next_payment_date'] == '2027-02-01'
     assert admin.get('/admin-dashboard').status_code == 200
+    assert admin.put('/admin/portal-settings', json={}).status_code == 200
 
 
 def test_registration_and_password_reset_without_external_email(clients, monkeypatch):
@@ -447,3 +448,58 @@ def test_concurrent_payment_retries_return_the_same_result(clients, db):
     finally:
         event.remove(db, 'before_cursor_execute', synchronize_booking_lock)
         racer.close()
+
+
+def test_eviction_clears_current_room_from_profile(clients):
+    admin, student, _ = [item[0] for item in clients]
+    room = admin.post('/rooms', json={'room_number': secrets.token_hex(4), 'floor': 1, 'capacity': 1, 'price': 45000}).json()
+    application = student.post('/applications', json={}).json()
+    assert admin.put(f"/applications/{application['id']}/decide", json={'decision': 'approved'}).status_code == 200
+    assert student.post('/bookings', json={'room_id': room['id']}).status_code == 200
+    student_id = next(row['id'] for row in admin.get('/students').json() if row['email'] == clients[1][1])
+    assert admin.post(f'/admin/students/{student_id}/evict').status_code == 200
+    assert student.get('/student-profile-data').json()['room'] is None
+
+
+def test_document_resubmission_preserves_previous_application(clients, db):
+    admin, student, _ = [item[0] for item in clients]
+    fields = {'iin': '000000000000', 'university': 'QA University', 'program': 'Testing',
+              'study_year': '1', 'origin_city': 'QA City', 'category': 'general',
+              'guardian_submission': 'present', 'consent': 'true'}
+    files = {f'doc_{key}': (f'{key}.pdf', b'%PDF-1.4\nSynthetic QA file', 'application/pdf')
+             for key in ('identity', 'property')}
+    first = student.post('/hostel-applications', data=fields, files=files)
+    assert first.status_code == 200, first.text
+    old_id = student.get('/applications?area=student').json()['applications'][0]['id']
+    assert admin.patch(f"/admin/applications/{first.json()['application_id']}/status",
+                       json={'status': 'rejected', 'comment': 'Please resubmit'}).status_code == 200
+    with db.begin() as conn:
+        conn.execute(text("UPDATE applications SET created_at = NOW() - INTERVAL '1 month' WHERE id = :id"), {'id': old_id})
+    second = student.post('/hostel-applications', data=fields, files=files)
+    assert second.status_code == 200, second.text
+    history = student.get('/applications?area=student').json()['applications']
+    assert len(history) == 2
+    assert history[0]['id'] != old_id and history[0]['status'] == 'pending'
+    assert history[1]['id'] == old_id and history[1]['status'] == 'rejected'
+
+
+def test_application_deadline_is_inclusive_for_both_submission_routes(clients):
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+
+    admin, student, _ = [item[0] for item in clients]
+    today = datetime.now(ZoneInfo('Asia/Qyzylorda')).date()
+    previous = admin.get('/admin/support/data').json()['settings']
+    fields = {'iin': '000000000000', 'university': 'QA University', 'program': 'Testing',
+              'study_year': '1', 'origin_city': 'QA City', 'category': 'general',
+              'guardian_submission': 'present', 'consent': 'true'}
+    files = {f'doc_{key}': (f'{key}.pdf', b'%PDF-1.4\nSynthetic QA file', 'application/pdf')
+             for key in ('identity', 'property')}
+    try:
+        assert admin.put('/admin/portal-settings', json={'application_deadline': (today - timedelta(days=1)).isoformat()}).status_code == 200
+        assert student.post('/applications', json={}).status_code == 409
+        assert student.post('/hostel-applications', data=fields, files=files).status_code == 409
+        assert admin.put('/admin/portal-settings', json={'application_deadline': today.isoformat()}).status_code == 200
+        assert student.post('/applications', json={}).status_code == 200
+    finally:
+        assert admin.put('/admin/portal-settings', json=previous).status_code == 200
