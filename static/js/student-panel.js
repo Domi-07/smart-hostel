@@ -125,7 +125,11 @@
     try {
       const booking = await api('/bookings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({room_id:Number(selected.id)})});
       if (!booking.id) throw new Error(t('Орналасу деректері табылмады.'));
-      window.location.assign('/payment?booking_id=' + encodeURIComponent(booking.id));
+      if (booking.amount_due != null && Number(booking.amount_due) === 0) {
+        window.location.assign('/student');
+      } else {
+        window.location.assign('/payment?booking_id=' + encodeURIComponent(booking.id));
+      }
       return;
     } catch(error) {
       message('choice-error',error.message);
