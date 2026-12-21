@@ -413,3 +413,37 @@ def test_document_resubmission_and_stale_admin_decision_do_not_deadlock(clients,
         event.remove(db, 'handle_error', query_error)
         submit_client.close()
         admin_client.close()
+
+
+def test_concurrent_payment_retries_return_the_same_result(clients, db):
+    admin, student, _ = [item[0] for item in clients]
+    room = admin.post('/rooms', json={'room_number': secrets.token_hex(4), 'floor': 1, 'capacity': 1, 'price': 45000}).json()
+    application = student.post('/applications', json={}).json()
+    assert admin.put(f"/applications/{application['id']}/decide", json={'decision': 'approved'}).status_code == 200
+    booking = student.post('/bookings', json={'room_id': room['id']}).json()
+    payload = {
+        'booking_id': booking['id'], 'card_number': '4242424242424242',
+        'holder': 'Audit Student', 'expiry': f'12/{(date.today().year + 1) % 100:02d}',
+        'cvv': '123', 'idempotency_key': secrets.token_hex(16),
+    }
+    racer = TestClient(main.app)
+    racer.cookies.update(student.cookies)
+    barrier = Barrier(2)
+
+    def synchronize_booking_lock(conn, cursor, statement, parameters, context, executemany):
+        if 'FOR UPDATE OF bookings' in statement:
+            barrier.wait(timeout=10)
+
+    event.listen(db, 'before_cursor_execute', synchronize_booking_lock)
+    try:
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            futures = [pool.submit(client.post, '/payments/pay', json=payload) for client in (student, racer)]
+            results = [future.result(timeout=20) for future in futures]
+        assert [result.status_code for result in results] == [200, 200], [result.text for result in results]
+        assert results[0].json()['payment_id'] == results[1].json()['payment_id']
+        assert results[0].json()['status'] == results[1].json()['status'] == 'paid'
+        with db.connect() as conn:
+            assert conn.execute(text('SELECT COUNT(*) FROM payments WHERE booking_id=:id'), {'id': booking['id']}).scalar_one() == 1
+    finally:
+        event.remove(db, 'before_cursor_execute', synchronize_booking_lock)
+        racer.close()
