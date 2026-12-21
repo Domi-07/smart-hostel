@@ -96,7 +96,7 @@
     $('report-print-range').textContent = range;
     renderChart('registrations-chart', data.monthly, 'registrations');
     renderChart('applications-chart', data.monthly, 'applications');
-    renderChart('income-chart', data.monthly, 'payments_amount', true);
+    renderChart('income-chart', data.monthly, 'real_amount', true);
     renderMonthly(data.monthly);
     renderRooms(data.rooms || []);
   }
