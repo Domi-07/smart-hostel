@@ -1,0 +1,91 @@
+/* Shared typography: local Noto Sans with verified Kazakh Cyrillic at every UI weight. */
+@font-face {
+  font-family: 'Qonys Sans';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/static/fonts/qonys-noto-sans-v2.woff2') format('woff2');
+}
+
+:root { --font-sans: 'Qonys Sans', 'Segoe UI', Arial, sans-serif; }
+html:not([data-theme='dark']) { --muted: #5c6b80; }
+html { font-family: var(--font-sans); text-size-adjust: 100%; -webkit-text-size-adjust: 100%; }
+body { font-family: var(--font-sans); font-optical-sizing: auto; font-kerning: normal; font-synthesis: none; font-size: 16px; font-weight: 400; line-height: 1.6; letter-spacing: 0; }
+button, input, select, textarea { font-family: var(--font-sans); }
+button, input, select { line-height: 1.4; }
+textarea { line-height: 1.6; }
+strong, b { font-weight: 700; }
+h1, h2, h3, h4 { font-family: var(--font-sans); font-weight: 700; letter-spacing: -.01em; line-height: 1.25; }
+
+/* Give long Kazakh headings room without squeezing their letters. */
+.hero-copy h1 { font-size: clamp(36px, 4.8vw, 60px); font-weight: 700; letter-spacing: -.01em; line-height: 1.15; text-wrap: balance; }
+.catalog-hero h1, .room-detail-content h1 { font-size: clamp(32px, 4vw, 48px); letter-spacing: -.01em; line-height: 1.2; }
+body .topbar h1, .page-heading h2, .student-greeting { font-size: clamp(28px, 3vw, 36px); font-weight: 700; letter-spacing: -.01em; line-height: 1.25; }
+.auth-aside h1 { font-size: clamp(32px, 4vw, 46px); font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
+.auth-form-card h2 { font-size: 28px; letter-spacing: -.01em; line-height: 1.25; }
+.application-intro h1 { font-size: clamp(30px, 3.5vw, 42px); letter-spacing: -.01em; line-height: 1.2; }
+.section-heading h2 { font-size: clamp(27px, 3vw, 36px); letter-spacing: -.01em; line-height: 1.25; }
+.panel-heading h2, .panel-heading h3, .table-toolbar h2, .step-card-head h2 { font-size: 18px; font-weight: 700; line-height: 1.35; }
+
+.hero-lead { font-size: 17px; line-height: 1.75; }
+.section-heading p, .topbar p, .catalog-hero p, .auth-form-card > p,
+.application-intro-copy > p, .room-detail-content > p { font-size: 15px; font-weight: 400; line-height: 1.7; }
+.featured-room-copy p, .catalog-room-copy p, .step-card p, .benefit-card p,
+.feature-card p, .faq-list p, .announcement-history-card p, .notification-card p,
+.application-history-card p, .support-history-card p, .support-intro, .panel-heading p,
+.catalog-results-heading p, .step-card-head p { font-size: 14px; line-height: 1.7; }
+.hero-kicker, .application-kicker, .eyebrow { font-size: 11px; font-weight: 600; line-height: 1.5; letter-spacing: .07em; }
+.hero-benefits { font-size: 12px; font-weight: 500; line-height: 1.6; }
+.hero-bottom { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.6; }
+.hero-bottom > span { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.hero-bottom i { width: 3px; height: 3px; border-radius: 50%; }
+.brand-title, .landing-header .brand-title { font-weight: 800; letter-spacing: -.01em; }
+
+/* Controls and labels use the same real font weights as body text. */
+.button, .button.primary, .button.secondary, .button.small,
+.catalog-room-actions .button, .notification-card .button { font-size: 14px; font-weight: 600; line-height: 1.4; }
+.button.small { font-size: 13px; }
+.landing-nav a, .application-nav a, .auth-links, .auth-aside-link, .text-link { font-size: 14px; font-weight: 600; line-height: 1.5; }
+body .sidebar-nav .nav-link, body[data-portal='admin'] .sidebar-nav .nav-link { font-size: 13px !important; font-weight: 600 !important; }
+.field, .application-field, .filter-select { font-size: 13px; font-weight: 600; line-height: 1.5; }
+.field input, .field select, .field textarea, .application-field input, .application-field select,
+.search-field input, .filter-select select, .table-filters input, .table-filters select,
+.applications-toolbar input, .applications-toolbar select { font-size: 15px; font-weight: 400; }
+.field-hint, .remember-check, .terms-check, .application-consent, .document-intro,
+.document-upload em, .document-upload small, .form-message, .application-message,
+.receipt-footnote, .catalog-note p, .catalog-source, .empty-state { font-size: 13px; line-height: 1.65; }
+.password-toggle { font-size: 12px; font-weight: 600; }
+.priority-option strong, .priority-visual-list li, .legal-note, .guardian-rule,
+.application-notice p, .application-intro-points, .document-preview-card strong { font-size: 12px; line-height: 1.6; }
+
+.stat-label, .stat-foot, .stat-link, .room-facts span, .featured-room-meta,
+.catalog-live-summary span, .live-stats article div > span { font-size: 13px; line-height: 1.5; }
+.stat-value { font-size: clamp(24px, 2.8vw, 32px); font-weight: 700; letter-spacing: -.01em; line-height: 1.25; }
+.room-facts strong { font-size: 15px; font-weight: 600; line-height: 1.5; }
+.status-badge, .status-label, .history-meta, .history-date { font-size: 12px; font-weight: 500; line-height: 1.5; }
+.table-scroll td, .table-wrap td, .applications-table td, .support-ticket-table td { font-size: 13px; line-height: 1.6; }
+.table-scroll th, .table-wrap th, .applications-table th { font-size: 11px; font-weight: 600; letter-spacing: .04em; line-height: 1.5; }
+.stat-value, .payment-summary-amount, .receipt-total, .table-scroll td { font-variant-numeric: lining-nums tabular-nums; }
+.landing-footer, .landing-footer a, #home-stats-note { font-size: 12px; line-height: 1.65; }
+
+@media (max-width: 760px) {
+  .hero-copy h1 { font-size: clamp(34px, 8.4vw, 48px); line-height: 1.16; }
+  .hero-lead { font-size: 16px; }
+  .landing-actions .button { font-size: 12px; }
+  body .sidebar-nav .nav-link, body[data-portal='admin'] .sidebar-nav .nav-link { font-size: 12px !important; }
+  .field input, .field select, .field textarea, .application-field input, .application-field select,
+  .search-field input, .filter-select select, .table-filters input, .table-filters select { font-size: 16px; }
+  .application-intro-points { flex-wrap: wrap; }
+  .catalog-source { white-space: normal; }
+}
+
+@media (max-width: 430px) {
+  .hero-kicker { font-size: 10px; letter-spacing: .04em; }
+  .application-kicker { font-size: 10px; letter-spacing: .04em; }
+  .hero-benefits { font-size: 12px; }
+}
+
+/* Form controls, table cells and pseudo-elements share the same Cyrillic face. */
+input::placeholder, textarea::placeholder, option, optgroup, summary, legend {
+  font-family: var(--font-sans);
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <script>try{const t=localStorage.getItem('smart-hostel-theme');const l=localStorage.getItem('smart-hostel-language');if(t)document.documentElement.dataset.theme=t;if(l==='ru'||l==='en')document.documentElement.lang=l}catch(e){}</script>
+  <title>QONYS.kz — Бөлмелер</title>
+  <link rel="stylesheet" href="/static/css/portal.css?v=20261030-kazakh2"><link rel="stylesheet" href="/static/css/preferences.css"><script defer src="/static/js/preferences.js?v=20261031-en1"></script>
+  <link rel="stylesheet" href="/static/css/qonys-ui.css?v=20261031-admin-nav1">
+  <link rel="preload" href="/static/fonts/qonys-noto-sans-v2.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/css/typography.css?v=20261030-kazakh2">
+  <link rel="stylesheet" href="/static/css/brand.css?v=20261030-logo1">
+  <link rel="icon" type="image/svg+xml" href="/static/images/qonys-emblem.svg?v=20261030-logo1">
+  <link rel="stylesheet" href="/static/css/application-flow.css?v=20261030-app4">
+</head>
+<body data-portal="admin">
+  <div class="app-shell"><header class="sidebar portal-header"><a class="brand" href="/admin"><span class="brand-icon"><img src="/static/images/qonys-emblem.svg?v=20261030-logo1" alt=""></span><span class="brand-title"><span class="brand-name">QONYS</span><span class="brand-domain">.kz</span></span></a><nav class="sidebar-nav" id="portal-nav"></nav><div class="sidebar-footer"></div></header>
+    <main class="app-main"><header class="topbar"><div><span class="eyebrow" data-i18n="Әкімшілік басқару">Әкімшілік басқару</span><h1 data-i18n="Бөлмелер">Бөлмелер</h1><p data-i18n="Бөлме бағасы мен сыйымдылығын басқарыңыз.">Бөлме бағасы мен сыйымдылығын басқарыңыз.</p></div></header>
+      <div class="content">
+        <section class="panel"><div class="panel-heading"><h2 data-i18n="Жаңа бөлме қосу">Жаңа бөлме қосу</h2></div><div class="panel-body">
+          <form id="create-room-form" class="form-grid">
+            <label class="field" for="new-room-number" data-i18n="Бөлме нөмірі">Бөлме нөмірі<input id="new-room-number" maxlength="20" required></label>
+            <label class="field" for="new-room-floor" data-i18n="Қабат">Қабат<input id="new-room-floor" type="number" min="0" step="1" required></label>
+            <label class="field" for="new-room-capacity" data-i18n="Сыйымдылық">Сыйымдылық<input id="new-room-capacity" type="number" min="1" step="1" required></label>
+            <label class="field" for="new-room-price" data-i18n="Айлық баға">Айлық баға<input id="new-room-price" type="number" min="1" step="0.01" required></label>
+            <label class="field" for="new-room-status" data-i18n="Статус">Статус<select id="new-room-status"><option value="available" data-i18n="Бос">Бос</option><option value="maintenance" data-i18n="Жөндеуде">Жөндеуде</option></select></label>
+            <div class="form-actions"><button class="button primary" type="submit" data-i18n="Бөлме қосу">Бөлме қосу</button></div>
+          </form><p id="create-room-message" class="form-message" role="status" aria-live="polite"></p>
+        </div></section>
+        <section class="table-card"><div class="table-toolbar"><h2 data-i18n="Бөлмелер тізімі">Бөлмелер тізімі</h2><div class="table-filters"><input id="room-search" type="search" placeholder="Бөлме бойынша іздеу" data-i18n-placeholder="Бөлме бойынша іздеу"><select id="room-status-filter"><option value="all" data-i18n="Барлық мәртебе">Барлық мәртебе</option><option value="available" data-i18n="Бос">Бос</option><option value="occupied" data-i18n="Толған">Толған</option><option value="maintenance" data-i18n="Жөндеуде">Жөндеуде</option></select></div></div>
+          <p id="room-list-message" class="form-message" role="status" aria-live="polite"></p>
+          <div class="table-scroll"><table><thead><tr><th data-i18n="Бөлме">Бөлме</th><th data-i18n="Қабат">Қабат</th><th data-i18n="Орындар">Орындар</th><th data-i18n="Айлық баға">Айлық баға</th><th data-i18n="Статус">Статус</th><th data-i18n="Әрекет">Әрекет</th></tr></thead><tbody id="room-rows"></tbody></table></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="modal-overlay" id="room-edit-modal" hidden><section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="room-edit-title"><div class="modal-head"><h2 id="room-edit-title" data-i18n="Бөлмені өзгерту">Бөлмені өзгерту</h2><button class="icon-button" type="button" data-close-modal aria-label="Жабу">×</button></div><form id="room-edit-form">
+    <label class="field" for="edit-room-number" data-i18n="Бөлме нөмірі">Бөлме нөмірі<input id="edit-room-number" maxlength="20" required></label><div class="form-grid"><label class="field" for="edit-room-floor" data-i18n="Қабат">Қабат<input id="edit-room-floor" type="number" min="0" required></label><label class="field" for="edit-room-capacity" data-i18n="Сыйымдылық">Сыйымдылық<input id="edit-room-capacity" type="number" min="1" required></label></div><label class="field" for="edit-room-price" data-i18n="Айлық баға">Айлық баға<input id="edit-room-price" type="number" min="1" step="0.01" required></label><label class="field" for="edit-room-status" data-i18n="Статус">Статус<select id="edit-room-status"><option value="available" data-i18n="Бос">Бос</option><option value="occupied" data-i18n="Толған">Толған</option><option value="maintenance" data-i18n="Жөндеуде">Жөндеуде</option></select></label>
+    <div class="modal-actions"><button class="button secondary" type="button" data-close-modal data-i18n="Болдырмау">Болдырмау</button><button class="button primary" type="submit" data-i18n="Сақтау">Сақтау</button></div><p id="edit-room-message" class="form-message" role="status"></p>
+  </form></section></div>
+  <div class="modal-overlay" id="room-delete-modal" hidden><section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="room-delete-title"><div class="modal-head"><h2 id="room-delete-title" data-i18n="Бөлмені өшіру">Бөлмені өшіру</h2><button class="icon-button" type="button" data-close-modal aria-label="Жабу">×</button></div><p id="room-delete-copy"></p><div class="modal-actions"><button class="button secondary" type="button" data-close-modal data-i18n="Болдырмау">Болдырмау</button><button class="button primary danger-button" type="button" id="confirm-room-delete" data-i18n="Өшіру">Өшіру</button></div><p id="delete-room-message" class="form-message" role="status"></p></section></div>
+  <script defer src="/static/js/logout.js?v=20261030-3"></script><script defer src="/static/js/portal-nav.js?v=20261031-en1"></script><script defer src="/static/js/admin-common.js?v=20261031-en1"></script><script defer src="/static/js/admin-rooms.js?v=20261030-3"></script>
+<script defer src="/static/js/modal-accessibility.js?v=20261030-3"></script></body>
+</html>

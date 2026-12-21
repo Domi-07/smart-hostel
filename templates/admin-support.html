@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="kk">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>try{const t=localStorage.getItem('smart-hostel-theme');const l=localStorage.getItem('smart-hostel-language');if(t)document.documentElement.dataset.theme=t;if(l==='ru'||l==='en')document.documentElement.lang=l}catch(e){}</script>
+    <title>QONYS.kz — Хабарландыру және қолдау</title>
+    <link rel="stylesheet" href="/static/css/portal.css?v=20261030-kazakh2">
+    <link rel="stylesheet" href="/static/css/preferences.css">
+    <link rel="stylesheet" href="/static/css/admin-support.css">
+    <script src="/static/js/preferences.js?v=20261031-en1" defer></script>
+    <link rel="stylesheet" href="/static/css/qonys-ui.css?v=20261031-admin-nav1">
+  <link rel="preload" href="/static/fonts/qonys-noto-sans-v2.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/css/typography.css?v=20261030-kazakh2">
+  <link rel="stylesheet" href="/static/css/brand.css?v=20261030-logo1">
+  <link rel="icon" type="image/svg+xml" href="/static/images/qonys-emblem.svg?v=20261030-logo1">
+  <link rel="stylesheet" href="/static/css/application-flow.css?v=20261030-app4">
+</head>
+  <body data-portal="admin">
+    <div class="app-shell">
+      <header class="sidebar portal-header">
+        <a class="brand" href="/admin"><span class="brand-icon"><img src="/static/images/qonys-emblem.svg?v=20261030-logo1" alt=""></span><span class="brand-title"><span class="brand-name">QONYS</span><span class="brand-domain">.kz</span></span></a>
+        <nav class="sidebar-nav" id="portal-nav"></nav><div class="sidebar-footer"></div>
+      </header>
+      <main class="app-main">
+        <header class="topbar"><div><h1>Студенттерге ақпарат</h1><p>Мерзімдер, жаңалықтар және көмек өтінімдері</p></div></header>
+        <div class="content admin-support-content">
+          <div class="page-heading"><div><span class="eyebrow">Әкімші / Қолдау</span><h2>Хабарландыру және көмек</h2><p>Студенттің басты бетінде көрінетін ақпаратты осы жерден басқарыңыз.</p></div></div>
+          <p id="admin-support-message" class="admin-support-message" role="status" aria-live="polite"></p>
+          <section class="admin-support-grid">
+            <section class="panel">
+              <div class="panel-heading"><div><span class="eyebrow">Басты бет виджеттері</span><h3>Маңызды мерзімдер</h3></div></div>
+              <div class="panel-body">
+                <p class="admin-support-hint">Тек ресми бекітілген күндерді енгізіңіз. Күн бос болса, студентке таймер көрсетілмейді.</p>
+                <form id="portal-settings-form">
+                  <label class="field" for="application-deadline">Өтініш қабылдаудың соңғы күні<input id="application-deadline" type="date"></label>
+                  <label class="field" for="next-payment-date-admin">Келесі төлем мерзімі<input id="next-payment-date-admin" type="date"></label>
+                  <div class="form-actions"><button class="button primary" id="settings-submit" type="submit">Мерзімдерді сақтау</button></div>
+                </form>
+              </div>
+            </section>
+            <section class="panel">
+              <div class="panel-heading"><div><span class="eyebrow">Жаңалық жариялау</span><h3>Жаңа хабарландыру</h3></div></div>
+              <div class="panel-body">
+                <form id="announcement-form">
+                  <label class="field" for="announcement-title">Тақырып<input id="announcement-title" type="text" minlength="3" maxlength="160" required placeholder="Мысалы: Жатақханада сенбілік өтеді"></label>
+                  <label class="field" for="announcement-body">Мәтін<textarea id="announcement-body" rows="4" minlength="5" maxlength="3000" required placeholder="Күні мен қажетті ақпаратты көрсетіңіз"></textarea></label>
+                  <label class="field" for="announcement-importance">Белгі<select id="announcement-importance"><option value="info">Ақпарат</option><option value="important">Маңызды</option></select></label>
+                  <div class="form-actions"><button class="button primary" id="announcement-submit" type="submit">Жариялау</button></div>
+                </form>
+              </div>
+            </section>
+          </section>
+          <section class="panel">
+            <div class="panel-heading"><div><span class="eyebrow">Студенттер көретін жаңалықтар</span><h3>Хабарландырулар тізімі</h3></div></div>
+            <div class="panel-body admin-announcement-list" id="admin-announcement-list"><p class="empty-state">Жүктелуде...</p></div>
+          </section>
+          <section class="panel">
+            <div class="panel-heading"><div><span class="eyebrow">Комендантқа түскен</span><h3>Ақау және көмек өтінімдері</h3></div><span class="badge" id="ticket-count">0 өтінім</span></div>
+            <div class="panel-body flush"><div class="table-wrap"><table class="support-ticket-table"><thead><tr><th>Студент</th><th>Санат</th><th>Мәселе</th><th>Күні</th><th>Мәртебе</th></tr></thead><tbody id="support-ticket-rows"><tr><td colspan="5" class="empty-state">Өтінімдер жүктелуде...</td></tr></tbody></table></div></div>
+          </section>
+          <p class="admin-support-footnote">Студенттердің өтінім деректері осы әкімші кабинетінде ғана көрсетіледі.</p>
+        </div>
+      </main>
+    </div>
+    <script defer src="/static/js/logout.js?v=20261030-3"></script><script defer src="/static/js/portal-nav.js?v=20261031-en1"></script><script defer src="/static/js/admin-support.js?v=20261031-en1"></script>
+  </body>
+</html>

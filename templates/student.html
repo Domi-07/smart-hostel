@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <script>try{const t=localStorage.getItem('smart-hostel-theme');const l=localStorage.getItem('smart-hostel-language');if(t)document.documentElement.dataset.theme=t;if(l==='ru'||l==='en')document.documentElement.lang=l}catch(e){}</script>
+  <title data-i18n="QONYS.kz — Студент кабинеті">QONYS.kz — Студент кабинеті</title><link rel="stylesheet" href="/static/css/portal.css?v=20261030-kazakh2"><link rel="stylesheet" href="/static/css/preferences.css"><script defer src="/static/js/preferences.js?v=20261031-en1"></script>
+  <link rel="stylesheet" href="/static/css/qonys-ui.css?v=20261030-4">
+  <link rel="preload" href="/static/fonts/qonys-noto-sans-v2.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/css/typography.css?v=20261030-kazakh2">
+  <link rel="stylesheet" href="/static/css/brand.css?v=20261030-logo1">
+  <link rel="icon" type="image/svg+xml" href="/static/images/qonys-emblem.svg?v=20261030-logo1">
+  <link rel="stylesheet" href="/static/css/application-flow.css?v=20261030-app4">
+<link rel="stylesheet" href="/static/css/panel-refresh.css?v=20261030-panels6">
+</head>
+<body class="desk-page" data-portal="student">
+<a class="desk-skip" href="#student-workspace"><span data-i18n="Мазмұнға өту">Мазмұнға өту</span></a>
+<div class="app-shell"><header class="sidebar portal-header">
+      <a class="brand" href="/student"><span class="brand-icon"><img src="/static/images/qonys-emblem.svg?v=20261030-logo1" alt=""></span><span class="brand-title"><span class="brand-name">QONYS</span><span class="brand-domain">.kz</span></span></a>
+      <nav class="sidebar-nav" id="portal-nav" aria-label="Навигация"><a class="nav-link active" href="/student" data-route="/student">Басты бет</a><a class="nav-link" href="/apply" data-route="/apply">Өтініш беру</a><a class="nav-link" href="/student-profile" data-route="/student-profile">Менің профилім</a></nav>
+      <div class="sidebar-footer"></div>
+    </header><main class="app-main" id="student-workspace">
+  <header class="topbar desk-heading"><div><span class="eyebrow" id="today-date"></span><h1><span data-i18n="Менің қонысым">Менің қонысым</span></h1><p><span id="student-name" data-current-user></span><span aria-hidden="true"> · </span><span data-i18n="Өтініштен бөлмеңе дейін — бәрі осында.">Өтініштен бөлмеңе дейін — бәрі осында.</span></p></div><a class="button secondary small" href="/student/support"><span data-i18n="Көмек керек пе?">Көмек керек пе?</span></a></header>
+  <div class="content desk-content" id="student-desk" aria-busy="true">
+    <div class="desk-error" id="dashboard-error" role="alert" hidden></div>
+    <section class="desk-hero"><div><span class="eyebrow"><span data-i18n="Сенің келесі қадамың">Сенің келесі қадамың</span></span><h2 id="next-title"><span data-i18n="Кабинет жүктелуде…">Кабинет жүктелуде…</span></h2><p id="next-description"></p><div class="desk-actions"><a class="button primary" id="next-link" href="/apply" hidden></a><button class="button secondary" type="button" id="refresh-dashboard"><span data-i18n="Жаңарту">Жаңарту</span></button></div></div><span class="desk-status" id="student-status"></span></section>
+    <ol class="desk-progress" aria-label="Орналасу қадамдары" data-i18n-aria-label="Орналасу қадамдары">
+      <li data-progress-step="1"><span>01</span><div><strong><span data-i18n="Өтініш">Өтініш</span></strong><small><span data-i18n="Құжаттарды жібер">Құжаттарды жібер</span></small></div></li>
+      <li data-progress-step="2"><span>02</span><div><strong><span data-i18n="Тексеру">Тексеру</span></strong><small><span data-i18n="Әкімші шешімі">Әкімші шешімі</span></small></div></li>
+      <li data-progress-step="3"><span>03</span><div><strong><span data-i18n="Бөлме">Бөлме</span></strong><small><span data-i18n="Өзің таңда">Өзің таңда</span></small></div></li>
+      <li data-progress-step="4"><span>04</span><div><strong><span data-i18n="Төлем">Төлем</span></strong><small><span data-i18n="Рәсімдеуді аяқта">Рәсімдеуді аяқта</span></small></div></li>
+    </ol>
+    <section class="desk-summary" aria-label="Орналасу мәліметтері" data-i18n-aria-label="Орналасу мәліметтері">
+      <article><span><span data-i18n="Өтініш мәртебесі">Өтініш мәртебесі</span></span><strong id="summary-application">—</strong></article>
+      <article><span><span data-i18n="Менің бөлмем">Менің бөлмем</span></span><strong id="summary-room">—</strong></article>
+      <article><span><span data-i18n="Төленетін сома">Төленетін сома</span></span><strong id="summary-payment">—</strong></article>
+    </section>
+    <div class="desk-grid">
+      <section class="desk-card" id="action-card">
+        <div class="desk-card-head"><h2 id="action-title"><span data-i18n="Орналасу барысы">Орналасу барысы</span></h2><span class="desk-muted" id="application-date"></span></div>
+        <div class="desk-card-body">
+          <section id="apply-state" hidden><p><span data-i18n="Өтінішті бір рет толтыр. Қажетті құжаттар тізімі таңдаған санатыңа қарай көрсетіледі.">Өтінішті бір рет толтыр. Қажетті құжаттар тізімі таңдаған санатыңа қарай көрсетіледі.</span></p><ul class="desk-checklist"><li><span data-i18n="Байланыс деректері">Байланыс деректері</span></li><li><span data-i18n="Оқу орны мен курс">Оқу орны мен курс</span></li><li><span data-i18n="Қажетті құжаттар">Қажетті құжаттар</span></li></ul><p class="desk-note"><span data-i18n="Бөлмені әкімші өтінішіңді мақұлдағаннан кейін өзің таңдайсың.">Бөлмені әкімші өтінішіңді мақұлдағаннан кейін өзің таңдайсың.</span></p></section>
+          <section id="waiting-state" hidden><div class="desk-wait-icon" aria-hidden="true">◷</div><h3><span data-i18n="Өтінішің қаралып жатыр">Өтінішің қаралып жатыр</span></h3><p><span data-i18n="Әкімші құжаттарды тексеріп, шешімін осы кабинетте көрсетеді. Қайта өтініш жіберудің қажеті жоқ.">Әкімші құжаттарды тексеріп, шешімін осы кабинетте көрсетеді. Қайта өтініш жіберудің қажеті жоқ.</span></p><p class="desk-note"><span data-i18n="Мақұлданғаннан кейін бос бөлмелерді таңдау ашылады.">Мақұлданғаннан кейін бос бөлмелерді таңдау ашылады.</span></p></section>
+          <section id="rejected-state" hidden><h3><span data-i18n="Өтінішті толықтыру керек">Өтінішті толықтыру керек</span></h3><p id="rejection-comment" class="desk-note"></p><p><span data-i18n="Әкімші ескертуін ескеріп, деректер мен құжаттарды қайта жібер.">Әкімші ескертуін ескеріп, деректер мен құжаттарды қайта жібер.</span></p></section>
+          <section id="room-choice-state" hidden>
+            <p class="desk-note"><span data-i18n="Баға мен бос орынды салыстыр. Таңдауыңды растағанда орын тексеріліп, бөлме саған бекітіледі.">Баға мен бос орынды салыстыр. Таңдауыңды растағанда орын тексеріліп, бөлме саған бекітіледі.</span></p>
+            <div class="desk-filters"><label><span data-i18n="Қабат">Қабат</span><select id="room-floor-filter"></select></label><label><span data-i18n="Сыйымдылық">Сыйымдылық</span><select id="room-capacity-filter"></select></label><button class="button secondary small" type="button" id="refresh-rooms"><span data-i18n="Жаңарту">Жаңарту</span></button></div>
+            <p class="desk-error" id="room-error" role="alert" hidden></p><div class="desk-room-grid" id="available-rooms" aria-live="polite"></div>
+          </section>
+          <section id="stay-state" hidden><div class="desk-stay-banner"><span aria-hidden="true">⌂</span><div><span><span data-i18n="Сенің бөлмең">Сенің бөлмең</span></span><h3 id="stay-room"></h3></div></div><dl class="desk-facts"><div><dt><span data-i18n="Айлық баға">Айлық баға</span></dt><dd id="stay-base">—</dd></div><div><dt><span data-i18n="Жеңілдік">Жеңілдік</span></dt><dd id="stay-discount">—</dd></div></dl><p class="desk-note" id="stay-payment-note"></p></section>
+          <section id="legacy-stay-state" hidden><p><span data-i18n="Бөлме саған бекітілген. Тұру мен төлем деректерін нақтылау үшін әкімшіге хабарлас.">Бөлме саған бекітілген. Тұру мен төлем деректерін нақтылау үшін әкімшіге хабарлас.</span></p><a class="button secondary" href="/student/support"><span data-i18n="Қолдауға жазу">Қолдауға жазу</span></a></section>
+        </div>
+      </section>
+      <aside class="desk-aside"><section class="desk-card"><div class="desk-card-head"><h2><span data-i18n="Өтініш туралы">Өтініш туралы</span></h2></div><div class="desk-card-body"><p id="application-note" class="desk-muted"></p><p class="desk-note" id="admin-comment" hidden></p><a class="desk-text-link" href="/my-applications"><span data-i18n="Өтініштерімді көру">Өтініштерімді көру</span> <span aria-hidden="true">↗</span></a><a class="desk-text-link" href="/student-profile"><span data-i18n="Профильді тексеру">Профильді тексеру</span> <span aria-hidden="true">↗</span></a></div></section><section class="desk-card"><div class="desk-card-head"><h2><span data-i18n="Хабарландырулар">Хабарландырулар</span></h2></div><div class="desk-card-body" id="student-announcements"></div><a class="desk-card-footer" href="/student/notifications"><span data-i18n="Барлық хабарлама">Барлық хабарлама</span> <span aria-hidden="true">↗</span></a></section></aside>
+    </div>
+  </div>
+</main></div>
+<div class="modal-overlay" id="room-choice-modal" hidden><section class="modal-card desk-modal" role="dialog" aria-modal="true" aria-labelledby="room-choice-title"><div class="modal-head"><h2 id="room-choice-title"><span data-i18n="Бөлмені таңдауды растау">Бөлмені таңдауды растау</span></h2><button class="icon-button" type="button" data-close-modal aria-label="Жабу" data-i18n-aria-label="Жабу">×</button></div><form id="room-choice-form"><p id="selected-room-label"></p><dl class="desk-facts"><div><dt><span data-i18n="Айлық баға">Айлық баға</span></dt><dd id="choice-base"></dd></div><div><dt><span data-i18n="Жеңілдік">Жеңілдік</span></dt><dd id="choice-discount"></dd></div><div class="desk-fact-total"><dt><span data-i18n="Төленетін сома">Төленетін сома</span></dt><dd id="choice-total"></dd></div></dl><p class="desk-note"><span data-i18n="Жеңілдік тек басымдық санатына жататын студенттерге арналған.">Жеңілдік тек басымдық санатына жататын студенттерге арналған.</span></p><p class="desk-error" id="choice-error" role="alert" hidden></p><div class="modal-actions"><button class="button secondary" type="button" data-close-modal><span data-i18n="Болдырмау">Болдырмау</span></button><button class="button primary" type="submit" id="confirm-room"><span data-i18n="Төлемге өту">Төлемге өту</span></button></div></form></section></div>
+<script defer src="/static/js/logout.js?v=20261030-3"></script><script defer src="/static/js/portal-nav.js?v=20261031-en1"></script><script defer src="/static/js/panel-common.js?v=20261031-en1"></script><script defer src="/static/js/student-panel.js?v=20261221-fixes1"></script><script defer src="/static/js/modal-accessibility.js?v=20261030-3"></script>
+</body></html>

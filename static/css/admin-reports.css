@@ -1,0 +1,61 @@
+.admin-reports-page .desk-content{display:grid;gap:18px;padding-bottom:38px}
+.report-print-heading{display:none}
+.report-controls{padding:18px 22px}
+.report-controls-row{display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px}
+.report-controls-row label{display:grid;min-width:170px;gap:6px;color:var(--muted);font-size:11px;font-weight:650}
+.report-controls-row select{min-height:40px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.report-controls-row [hidden]{display:none!important}
+.report-controls-spacer{flex:1 1 16px}
+.report-controls .button{min-height:40px}
+.report-period-note{margin:13px 0 0}
+.report-data-note{margin:12px 0 0;padding:10px 12px;font-size:11px}
+.report-pdf-hint{display:block;margin-top:4px}
+.report-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.report-kpis .desk-metric{min-width:0;padding:20px}
+.report-kpis .desk-metric strong{font-size:clamp(21px,2.2vw,31px);overflow-wrap:anywhere}
+.report-kpis .report-test-metric{border:1px dashed #d7a136;background:var(--card-soft)}
+.report-chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.report-chart-card{min-width:0}
+.report-income-chart{grid-column:1/-1}
+.report-chart-wrap{padding:10px 18px 16px}
+.report-chart{min-width:0}
+.report-chart svg{display:block;width:100%;height:auto;overflow:visible}
+.report-chart .chart-grid-line{stroke:var(--line);stroke-width:1}
+.report-chart .chart-bar{fill:var(--primary);rx:5}
+.report-chart .chart-value{fill:var(--muted);font:600 11px Inter,Arial,sans-serif;text-anchor:middle}
+.report-chart .chart-month{fill:var(--muted);font:500 11px Inter,Arial,sans-serif;text-anchor:middle}
+.report-rooms-card{min-width:0}
+.report-table-scroll{max-height:460px;overflow:auto}
+.report-table-scroll table{width:100%;border-collapse:collapse;text-align:left}
+.report-table-scroll th,.report-table-scroll td{padding:12px 18px;border-bottom:1px solid var(--line);font-size:12px}
+.report-table-scroll th{position:sticky;top:0;background:var(--card-soft);color:var(--muted);font-size:10px;text-transform:none}
+.report-table-scroll td:last-child,.report-table-scroll th:last-child{text-align:right;font-weight:700}
+.report-empty{padding:16px 20px;margin:0}
+@media(max-width:1100px){.report-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.report-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.report-chart-grid{grid-template-columns:1fr}.report-income-chart{grid-column:auto}.report-controls-row label{flex:1 1 180px}.report-controls-spacer{display:none}.report-export{flex:1 1 140px}}
+@media(max-width:480px){.report-kpis{gap:9px}.report-kpis .desk-metric{padding:15px 12px}.report-kpis .desk-metric strong{font-size:19px}.report-controls{padding:15px}.report-controls-row label{min-width:100%;flex-basis:100%}.report-chart-wrap{padding-inline:8px}.report-table-scroll th,.report-table-scroll td{padding:10px 12px;font-size:11px}}
+@media print{
+  @page{size:A4 landscape;margin:12mm}
+  body.admin-reports-page{background:#fff!important;color:#111!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .admin-reports-page .sidebar,.admin-reports-page>.desk-skip,.admin-reports-page .desk-heading,.report-controls,.report-data-note{display:none!important}
+  .admin-reports-page .app-shell,.admin-reports-page .app-main{display:block!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important}
+  .admin-reports-page .desk-content{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+  .report-print-heading{display:block;margin:0 0 12px}
+  .report-print-heading strong{font-size:12px;color:#5145f5}
+  .report-print-heading h1{margin:4px 0;font-size:20px}
+  .report-print-heading p{margin:0;color:#555;font-size:10px}
+  .report-kpis{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:10px}
+  .report-kpis .desk-metric{padding:10px;border-radius:8px;box-shadow:none}
+  .report-kpis .desk-metric strong{margin:5px 0;font-size:18px}
+  .report-kpis .desk-metric span,.report-kpis .desk-metric small{font-size:9px}
+  .report-chart-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .report-chart-card,.report-rooms-card{break-inside:avoid;box-shadow:none}
+  .report-income-chart{grid-column:1/-1}
+  .report-chart-wrap{padding:4px 10px}
+  .report-chart svg{max-height:150px}
+  .report-chart .chart-month,.report-chart .chart-value{font-size:10px}
+  .report-table-scroll{max-height:none;overflow:visible}
+  .report-table-scroll th,.report-table-scroll td{padding:6px 10px;font-size:9px}
+  .report-empty{font-size:10px}
+}
