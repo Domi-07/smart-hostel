@@ -1,0 +1,36 @@
+/* Application review and category rates. */
+body.auth-page .auth-aside .eyebrow {
+  display: inline-flex; align-items: center; width: fit-content;
+  color: #342182; background: #fff;
+  border: 1px solid rgb(255 255 255 / 38%); border-radius: 999px;
+  padding: 7px 14px; font-size: 12px; font-weight: 650;
+  letter-spacing: .025em; text-transform: none;
+}
+.discount-intro { max-width: 760px; color: var(--muted); }
+.discount-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 24px 0; }
+.discount-card { display: flex; flex-direction: column; gap: 14px; padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--card, #fff); }
+.discount-card h2 { margin: 0; font-size: 16px; line-height: 1.5; }
+.discount-card .field { margin-top: auto; }
+.discount-input { display: flex; align-items: center; gap: 10px; }
+.discount-input input { width: 110px; }
+.discount-preview, .placement-quote { color: var(--muted); font-size: 14px; }
+.discount-save-row { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; }
+.placement-fields { display: grid; gap: 14px; margin: 18px 0; }
+.placement-fields .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.placement-quote { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--ground); line-height: 1.8; }
+.placement-quote strong { color: var(--text, #17213a); }
+.application-document-links { display: flex; flex-wrap: wrap; gap: 5px 12px; margin-top: 8px; }
+.application-document-links a { overflow-wrap: anywhere; }
+.application-table td { vertical-align: top; }
+.application-actions { display: flex; flex-wrap: wrap; gap: 7px; min-width: 150px; }
+.application-meta { display: block; margin-top: 4px; color: var(--muted); }
+.application-error:empty { display: none; }
+.application-error { color: #b42318; }
+.rate-breakdown { margin-top: 12px; color: var(--muted); font-size: 14px; }
+.payment-summary .rate-breakdown { color: #e9e6ff; }
+[hidden] { display: none !important; }
+@media (max-width: 650px) {
+  .discount-grid, .placement-fields .form-grid { grid-template-columns: 1fr; }
+  .discount-card { padding: 18px; }
+  .discount-save-row .button { width: 100%; }
+}

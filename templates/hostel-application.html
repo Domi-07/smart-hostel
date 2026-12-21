@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="kk">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>try{const t=localStorage.getItem('smart-hostel-theme');const l=localStorage.getItem('smart-hostel-language');if(t)document.documentElement.dataset.theme=t;if(l==='ru'||l==='en')document.documentElement.lang=l}catch(e){}</script>
+    <meta name="description" content="QONYS.kz арқылы жатақханаға орналасуға өтініш беріп, қажетті құжаттарды қауіпсіз тіркеңіз.">
+    <title>Жатақханаға өтініш беру — QONYS.kz</title>
+    <link rel="stylesheet" href="/static/css/portal.css?v=20261030-kazakh2">
+    <link rel="stylesheet" href="/static/css/preferences.css">
+    <link rel="stylesheet" href="/static/css/hostel-application.css?v=20261030-darknotice1">
+    <script src="/static/js/preferences.js?v=20261031-en1" defer></script>
+    <script src="/static/js/portal-nav.js?v=20261031-en1" defer></script>
+    <script src="/static/js/hostel-application.js?v=20261030-3" defer></script>
+    <link rel="stylesheet" href="/static/css/qonys-ui.css?v=20261030-4">
+  <link rel="preload" href="/static/fonts/qonys-noto-sans-v2.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/css/typography.css?v=20261030-kazakh2">
+  <link rel="stylesheet" href="/static/css/brand.css?v=20261030-logo1">
+  <link rel="icon" type="image/svg+xml" href="/static/images/qonys-emblem.svg?v=20261030-logo1">
+  <link rel="stylesheet" href="/static/css/application-flow.css?v=20261030-app4">
+</head>
+  <body class="application-page">
+    <header class="application-header topbar">
+      <a class="brand" href="/" aria-label="QONYS.kz басты бет">
+        <span class="brand-icon"><img src="/static/images/qonys-emblem.svg?v=20261030-logo1" alt=""></span>
+        <span><span class="brand-title"><span class="brand-name">QONYS</span><span class="brand-domain">.kz</span></span><span class="brand-subtitle">Жатақханаға өтініш</span></span>
+      </a>
+      <nav class="application-nav" aria-label="Негізгі навигация"><a href="/">Басты бет</a><a href="/dormitories">Жатақханалар</a><a href="/apply" class="active" aria-current="page">Өтінім беру</a><a href="/student">Жеке кабинет</a></nav>
+      <span class="preference-pill" role="group" aria-label="Тілді ауыстыру" data-i18n-aria-label="Тілді ауыстыру"><button type="button" data-language-choice="kk" data-i18n-aria-label="Қазақша" lang="kk">ҚАЗ</button><button type="button" data-language-choice="ru" data-i18n-aria-label="Русский" lang="ru">РУС</button><button type="button" data-language-choice="en" data-i18n-aria-label="English" lang="en">ENG</button></span>
+      <a class="application-back" id="application-back-link" href="/">← Басты бет</a>
+    </header>
+
+    <main class="application-main">
+      <section class="application-intro">
+        <div class="application-intro-copy">
+          <span class="application-kicker"><span></span> Жатақханаға қабылдау</span>
+          <h1>Жатақханаға орналасуға өтініш беріңіз</h1>
+          <p>Құрметті студенттер! Жатақхана орындары Қазақстан Республикасының қолданыстағы қағидаларына сәйкес бөлінеді. Мәліметтеріңізді толтырып, санатыңызды растайтын құжаттарды тіркеңіз. Бөлмені әкімші өтінімді мақұлдағаннан кейін жеке кабинеттен таңдайсыз.</p>
+          <div class="application-intro-points">
+            <span><b>01</b> Санатты таңдаңыз</span><i></i><span><b>02</b> Құжат тіркеңіз</span><i></i><span><b>03</b> Өтініш жіберіңіз</span>
+          </div>
+        </div>
+        <aside class="priority-callout">
+          <span class="priority-star">✦</span>
+          <div><strong>Әлеуметтік санаттар басымдықпен қаралады</strong><p>Жетім студенттер, мүгедектігі бар студенттер және басқа да заңмен белгіленген санаттар өтініште көрсетіледі.</p></div>
+        </aside>
+      </section>
+
+      <section id="application-existing-state" class="application-existing-state" hidden>
+        <span class="eyebrow">ӨТІНІШ МӘРТЕБЕСІ</span>
+        <h2 id="application-existing-title">Өтініш қаралуда</h2>
+        <p id="application-existing-message"></p>
+        <a class="button primary" href="/student">Жеке кабинетке өту</a>
+      </section>
+      <div class="application-layout">
+        <form id="hostel-application-form" class="application-form" novalidate>
+          <div class="application-stepper" role="list" aria-label="Өтініш кезеңдері">
+            <div class="application-step-marker active" data-application-marker="1" role="listitem"><span>1</span>Жеке ақпарат</div>
+            <div class="application-step-marker" data-application-marker="2" role="listitem"><span>2</span>Құжаттар</div>
+            <div class="application-step-marker" data-application-marker="3" role="listitem"><span>3</span>Тексеру және жіберу</div>
+          </div>
+          <section class="application-section" data-application-step="1">
+            <div class="application-section-heading"><span class="section-step">1</span><div><h2>Студент туралы</h2><p>Өтініш берушінің байланыс және оқу деректері</p></div></div>
+            <div class="application-fields">
+              <label class="application-field field-wide">Аты-жөні
+                <input name="full_name" autocomplete="name" maxlength="120" placeholder="Мысалы, Айдана Ермекқызы" required readonly>
+              </label>
+              <label class="application-field">Жеке сәйкестендіру нөмірі (ЖСН)
+                <input name="iin" inputmode="numeric" autocomplete="off" maxlength="12" pattern="[0-9]{12}" placeholder="12 сан" required>
+              </label>
+              <label class="application-field">Телефон нөмірі
+                <input name="phone" type="tel" autocomplete="tel" maxlength="24" placeholder="+7 700 000 00 00" required readonly>
+              </label>
+              <label class="application-field">Email
+                <input name="email" type="email" autocomplete="email" maxlength="254" placeholder="name@example.kz" required readonly>
+              </label>
+              <label class="application-field">Оқу орны
+                <input name="university" maxlength="180" placeholder="Университет немесе колледж атауы" required>
+              </label>
+              <label class="application-field">Мамандығы / білім беру бағдарламасы
+                <input name="program" maxlength="140" placeholder="Мамандығыңыз" required>
+              </label>
+              <label class="application-field">Оқу курсы
+                <select name="study_year" required><option value="">Курсты таңдаңыз</option><option value="1">1-курс</option><option value="2">2-курс</option><option value="3">3-курс</option><option value="4">4-курс</option><option value="5">5-курс</option><option value="6">6-курс</option><option value="7">7-курс</option><option value="8">8-курс</option></select>
+              </label>
+              <label class="application-field">Тұрақты тұратын қалаңыз
+                <input name="origin_city" maxlength="100" placeholder="Қала немесе аудан" required>
+              </label>
+              <fieldset class="priority-picker field-wide">
+                <legend>Өтініш санаты <span>Басымдық санаты болса, соны таңдаңыз</span></legend>
+                <div class="priority-picker-grid">
+                  <label class="priority-option"><input type="radio" name="category" value="orphan" required><span class="priority-option-card"><span class="priority-option-icon" aria-hidden="true">👤</span><strong>Жетім немесе ата-анасының қамқорлығынсыз қалған студент</strong></span></label>
+                  <label class="priority-option"><input type="radio" name="category" value="disability" required><span class="priority-option-card"><span class="priority-option-icon" aria-hidden="true">♿</span><strong>Мүгедектігі бар студент</strong></span></label>
+                  <label class="priority-option"><input type="radio" name="category" value="family_disability" required><span class="priority-option-card"><span class="priority-option-icon" aria-hidden="true">👨‍👩‍👧</span><strong>Мүгедектігі бар баланы тәрбиелеп отырған отбасынан</strong></span></label>
+                  <label class="priority-option"><input type="radio" name="category" value="other_city" required><span class="priority-option-card"><span class="priority-option-icon" aria-hidden="true">📍</span><strong>Басқа қаладан келген студент</strong></span></label>
+                  <label class="priority-option"><input type="radio" name="category" value="statutory" required><span class="priority-option-card"><span class="priority-option-icon" aria-hidden="true">👥</span><strong>Заңда белгіленген өзге әлеуметтік санат</strong></span></label>
+                  <label class="priority-option general-option"><input type="radio" name="category" value="general" required><span class="priority-option-card"><span class="priority-option-icon" aria-hidden="true">○</span><strong>Жалпы санат</strong></span></label>
+                </div>
+                <small>Алғашқы бес санат бірдей басымдықпен қаралады. Жалпы санаттағы өтініштер жалпы кезекке жіберіледі.</small>
+              </fieldset>
+            </div>
+          </section>
+
+          <section class="application-section document-section" data-application-step="2" hidden>
+            <div class="application-section-heading"><span class="section-step">2</span><div><h2>Қажетті құжаттар</h2><p>Әр файл 5 МБ-тан аспасын · PDF, JPG немесе PNG</p></div></div>
+            <p class="document-intro">Төмендегі міндетті құжаттарды және таңдаған басымдық санатыңызды дәлелдейтін құжатты тіркеңіз. Құжаттағы аты-жөні мен ЖСН өтініштегі дерекпен сәйкес болуы керек.</p>
+            <div class="document-grid">
+              <label class="document-upload"><span class="upload-icon">▤</span><span><strong>Жеке басын куәландыратын құжат</strong><small>Жеке куәлік немесе паспорт · міндетті</small></span><input type="file" name="doc_identity" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required><em>Файл таңдау</em></label>
+              <label class="document-upload"><span class="upload-icon">⌂</span><span><strong>Жылжымайтын мүлік туралы анықтама</strong><small>Тұрғын үйдің бар/жоқ екені туралы · міндетті</small></span><input type="file" name="doc_property" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required><em>Файл таңдау</em></label>
+              <div id="category-document" class="document-upload conditional-upload" hidden>
+                <span class="upload-icon">✦</span><span><strong id="category-document-title">Санатты растайтын құжат</strong><small id="category-document-help">Таңдалған санатқа қажет</small></span>
+                <input id="category-document-input" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">
+                <em>Файл таңдау</em>
+              </div>
+              <div id="power-of-attorney-document" class="document-upload conditional-upload" hidden>
+                <span class="upload-icon">⚖</span><span><strong>Нотариалды сенімхат</strong><small>Ата-ана/өкіл басқа елді мекенде болса · міндетті</small></span>
+                <input id="power-of-attorney-input" type="file" name="doc_power_of_attorney" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">
+                <em>Файл таңдау</em>
+              </div>
+            </div>
+            <div class="guardian-block">
+              <label class="application-field guardian-select">Құжаттарды ұсыну кезінде ата-анаңыз немесе заңды өкіліңіз келе ме?
+                <select name="guardian_submission" id="guardian-submission" required>
+                  <option value="">Жауапты таңдаңыз</option>
+                  <option value="present">Иә, бірге келеді</option>
+                  <option value="remote">Басқа елді мекенде болады</option>
+                </select>
+              </label>
+              <p class="guardian-rule"><span aria-hidden="true">!</span><span><strong>Маңызды.</strong> Құжаттарды тапсыру кезінде ата-ананың немесе заңды өкілдің жеке қатысуы қажет. Олар басқа елді мекенде болса, нотариалды куәландырылған сенімхат тіркеу міндетті.</span></p>
+            </div>
+            <p class="privacy-note"><span>🔒</span> Құжаттар жалпыға ашық емес. Оларды тек әкімші өтінішті қарау үшін аша алады.</p>
+          </section>
+
+          <section class="application-review-step" data-application-step="3" hidden>
+            <div class="application-section-heading"><span class="section-step">3</span><div><h2>Мәліметтерді тексеру</h2><p>Өтінімді жібермес бұрын енгізілген ақпаратты қарап шығыңыз</p></div></div>
+            <div id="application-review" class="application-review-card"></div>
+            <section class="application-notice"><span class="notice-icon" aria-hidden="true">!</span><p><strong>2026–2027 оқу жылы:</strong> жатақханада тұру ережелерін бұзған білім алушылар қабылданбайды.</p></section>
+            <section class="application-consent">
+              <label><input type="checkbox" name="consent" value="true" required><span>Өтінішті қарау мақсатында жеке деректерім мен тіркелген құжаттарымды өңдеуге келісемін.</span></label>
+            </section>
+          </section>
+
+          <div class="application-step-navigation"><button id="application-step-back" class="button secondary" type="button" hidden>← Артқа</button><button id="application-step-next" class="button primary" type="button">Келесі →</button></div>
+          <div class="application-submit-row"><p id="application-message" class="application-message" role="status" aria-live="polite"></p><button id="application-submit" class="button application-submit" type="submit" hidden disabled>Өтінішті жіберу <span aria-hidden="true">→</span></button></div>
+        </form>
+
+        <aside class="application-aside">
+          <div class="aside-card priority-list-card">
+            <span class="aside-eyebrow">ҚАБЫЛДАУ ТУРАЛЫ</span>
+            <h2>Өтінішке дейін танысып шығыңыз</h2>
+            <p class="legal-note">Жатақхана орындары Қазақстан Республикасының қолданыстағы заңнамасына, оның ішінде ҚР Білім және ғылым министрінің 2016 жылғы 22 қаңтардағы №66 бұйрығымен бекітілген және кейін өзгертілген қағидаларға сәйкес бөлінеді. <a href="https://adilet.zan.kz/kaz/docs/V1600013487" target="_blank" rel="noopener">Қағидалардың қолданыстағы мәтінін «Әділеттен» оқу ↗</a></p>
+            <div class="priority-summary"><span class="summary-star" aria-hidden="true">★</span><span><strong>Басымдық берілетін санаттар</strong><small>Әр санатқа растайтын құжат қажет</small></span></div>
+            <ul class="priority-visual-list">
+              <li><span aria-hidden="true">👤</span><span>Жетім және ата-анасының қамқорлығынсыз қалған студенттер</span></li>
+              <li><span aria-hidden="true">♿</span><span>Мүгедектігі бар студенттер</span></li>
+              <li><span aria-hidden="true">👨‍👩‍👧</span><span>Мүгедектігі бар баланы тәрбиелеп отырған отбасынан шыққан студенттер</span></li>
+              <li><span aria-hidden="true">📍</span><span>Басқа қалалардан келген студенттер</span></li>
+              <li><span aria-hidden="true">👥</span><span>Заңда белгіленген өзге әлеуметтік санаттар</span></li>
+            </ul>
+            <p class="priority-footnote">Басым санаттар бір деңгейде қаралады; өтініштерді әкімшілік құжаттар мен қолданыстағы қағидалар бойынша қарайды.</p>
+          </div>
+          <div class="aside-card documents-card"><span class="documents-card-icon">✓</span><div><strong>Жібермес бұрын тексеріңіз</strong><p>Аты-жөні мен ЖСН құжаттағы деректермен сәйкес болсын. Суреттер анық және толық көрінуі керек.</p></div></div>
+        </aside>
+      </div>
+      <footer class="application-footer"><a href="/">QONYS.kz</a><span>Жатақханаға өтініш беру жүйесі</span><a href="/login">Әкімшіге кіру</a></footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="qonys-logo-title">
+  <title id="qonys-logo-title">QONYS — үй пішіні бар Q белгісі</title>
+  <defs>
+    <linearGradient id="qonys-violet" x1="7" y1="3" x2="59" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8b72ff"/>
+      <stop offset=".48" stop-color="#6450ee"/>
+      <stop offset="1" stop-color="#4330be"/>
+    </linearGradient>
+    <mask id="qonys-home" x="10" y="9" width="43" height="43" maskUnits="userSpaceOnUse">
+      <circle cx="30.5" cy="30" r="18.5" fill="#fff"/>
+      <path d="m30.5 20 9.3 7.7a2 2 0 0 1 .7 1.5V38a2 2 0 0 1-2 2h-16a2 2 0 0 1-2-2v-8.8a2 2 0 0 1 .7-1.5z" fill="#000"/>
+    </mask>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="19" fill="url(#qonys-violet)"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="18.5" fill="none" stroke="#fff" stroke-opacity=".2"/>
+  <circle cx="30.5" cy="30" r="18.5" fill="#fff" mask="url(#qonys-home)"/>
+  <path d="m40 40 10.5 10.5" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+  <path d="M30.5 34v7" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <script>try{const t=localStorage.getItem('smart-hostel-theme');const l=localStorage.getItem('smart-hostel-language');if(t)document.documentElement.dataset.theme=t;if(l==='ru'||l==='en')document.documentElement.lang=l}catch(e){}</script>
+  <title data-i18n="Есептер">QONYS.kz — Есептер</title>
+  <link rel="stylesheet" href="/static/css/portal.css?v=20261030-kazakh2"><link rel="stylesheet" href="/static/css/preferences.css">
+  <script defer src="/static/js/preferences.js?v=20261031-en1"></script>
+  <link rel="stylesheet" href="/static/css/qonys-ui.css?v=20261031-admin-nav1">
+  <link rel="preload" href="/static/fonts/qonys-noto-sans-v2.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/css/typography.css?v=20261030-kazakh2"><link rel="stylesheet" href="/static/css/brand.css?v=20261030-logo1">
+  <link rel="icon" type="image/svg+xml" href="/static/images/qonys-emblem.svg?v=20261030-logo1">
+  <link rel="stylesheet" href="/static/css/application-flow.css?v=20261030-app4">
+  <link rel="stylesheet" href="/static/css/panel-refresh.css?v=20261030-panels6"><link rel="stylesheet" href="/static/css/admin-panel.css?v=20261030-panels7">
+  <link rel="stylesheet" href="/static/css/admin-reports.css?v=20261030-reports4">
+</head>
+<body class="desk-page admin-reports-page" data-portal="admin">
+  <a class="desk-skip" href="#reports-workspace"><span data-i18n="Мазмұнға өту">Мазмұнға өту</span></a>
+  <div class="app-shell">
+    <header class="sidebar portal-header">
+      <a class="brand" href="/admin"><span class="brand-icon"><img src="/static/images/qonys-emblem.svg?v=20261030-logo1" alt=""></span><span class="brand-title"><span class="brand-name">QONYS</span><span class="brand-domain">.kz</span></span></a>
+      <nav class="sidebar-nav" id="portal-nav" aria-label="Навигация"></nav><div class="sidebar-footer"></div>
+    </header>
+    <main class="app-main" id="reports-workspace">
+      <header class="topbar desk-heading"><div><span class="eyebrow" id="admin-date"><span data-i18n="Әкімші панелі">Әкімші панелі</span></span><h1 data-i18n="Есептер">Есептер</h1><p data-i18n="Студент тіркелімі, өтініштер және бөлмелер бойынша нақты төлемдер.">Студент тіркелімі, өтініштер және бөлмелер бойынша нақты төлемдер.</p></div><a class="button secondary small" href="/admin"><span data-i18n="Шолуға оралу">Шолуға оралу</span></a></header>
+      <div class="content desk-content" id="admin-reports" aria-busy="true">
+        <div class="report-print-heading"><strong>QONYS.kz</strong><h1 data-i18n="Есептер">Есептер</h1><p id="report-print-range"></p></div>
+        <p class="desk-error" id="report-error" role="alert" hidden></p>
+        <section class="desk-card report-controls" aria-label="Есеп сүзгілері">
+          <div class="report-controls-row">
+            <label><span data-i18n="Есеп кезеңі">Есеп кезеңі</span><select id="report-period"><option value="6m" data-i18n="Соңғы 6 ай">Соңғы 6 ай</option><option value="year" data-i18n="Жыл бойынша">Жыл бойынша</option></select></label>
+            <label id="report-year-wrap" hidden><span data-i18n="Жылды таңдаңыз">Жылды таңдаңыз</span><select id="report-year"></select></label>
+            <button class="button secondary small" type="button" id="refresh-report"><span data-i18n="Жаңарту">Жаңарту</span></button>
+            <span class="report-controls-spacer"></span>
+            <button class="button secondary small report-export" type="button" id="export-excel"><span data-i18n="Excel жүктеу">Excel жүктеу</span></button>
+            <button class="button primary small report-export" type="button" id="export-pdf"><span data-i18n="PDF ретінде сақтау">PDF ретінде сақтау</span></button>
+          </div>
+          <p class="desk-muted report-period-note" id="report-range"></p>
+          <p class="desk-note report-data-note"><span data-i18n="Сәтті тест төлемдері жалпы сомада көрсетіледі және нақты төлемдерден бөлек белгіленеді.">Сәтті тест төлемдері жалпы сомада көрсетіледі және нақты төлемдерден бөлек белгіленеді.</span><span class="report-pdf-hint" data-i18n="Бұл беттегі нақты есепті басып шығару терезесінен PDF етіп сақтауға болады."> Бұл беттегі нақты есепті басып шығару терезесінен PDF етіп сақтауға болады.</span></p>
+        </section>
+        <section class="report-kpis" aria-label="Есеп қорытындысы">
+          <article class="desk-metric"><span data-i18n="Тіркелген студенттер">Тіркелген студенттер</span><strong id="report-registrations">—</strong><small data-i18n="Таңдалған кезеңде">Таңдалған кезеңде</small></article>
+          <article class="desk-metric"><span data-i18n="Өтініштер">Өтініштер</span><strong id="report-applications">—</strong><small data-i18n="Таңдалған кезеңде">Таңдалған кезеңде</small></article>
+          <article class="desk-metric"><span data-i18n="Нақты төлем түсімі">Нақты төлем түсімі</span><strong id="report-real-revenue">—</strong><small data-i18n="Нақты төлемдер">Нақты төлемдер</small></article>
+          <article class="desk-metric report-test-metric"><span data-i18n="Сынақ төлемі">Сынақ төлемі</span><strong id="report-test-revenue">—</strong><small data-i18n="Нақты ақша алынған жоқ">Нақты ақша алынған жоқ</small></article>
+          <article class="desk-metric"><span data-i18n="Төлем саны">Төлем саны</span><strong id="report-payment-count">—</strong><small><span data-i18n="Сынақ төлем саны:">Сынақ төлем саны:</span> <span id="report-test-count">—</span></small></article>
+        </section>
+        <section class="report-chart-grid" aria-label="Айлық графиктер">
+          <article class="desk-card report-chart-card"><div class="desk-card-head"><h2 data-i18n="Ай сайынғы тіркелім">Ай сайынғы тіркелім</h2></div><div class="report-chart-wrap"><div id="registrations-chart" class="report-chart" role="img" aria-label="Ай бойынша студент тіркелімі"></div></div></article>
+          <article class="desk-card report-chart-card"><div class="desk-card-head"><h2 data-i18n="Ай сайынғы өтініш">Ай сайынғы өтініш</h2></div><div class="report-chart-wrap"><div id="applications-chart" class="report-chart" role="img" aria-label="Ай бойынша өтініш саны"></div></div></article>
+          <article class="desk-card report-chart-card report-income-chart"><div class="desk-card-head"><h2 data-i18n="Ай сайынғы түсім">Ай сайынғы түсім</h2></div><div class="report-chart-wrap"><div id="income-chart" class="report-chart" role="img" aria-label="Ай бойынша түскен төлем"></div></div></article>
+        </section>
+        <section class="desk-card report-monthly-card">
+          <div class="desk-card-head"><h2 data-i18n="Айлар бойынша есеп">Айлар бойынша есеп</h2></div>
+          <div class="table-scroll report-table-scroll"><table><thead><tr><th data-i18n="Ай">Ай</th><th data-i18n="Тіркелген студенттер">Тіркелген студенттер</th><th data-i18n="Өтініштер">Өтініштер</th><th data-i18n="Жалпы төлем түсімі">Жалпы төлем түсімі</th><th data-i18n="Нақты төлем">Нақты төлем</th><th data-i18n="Сынақ төлемі">Сынақ төлемі</th><th data-i18n="Төлем саны">Төлем саны</th><th data-i18n="Сынақ төлем саны">Сынақ төлем саны</th></tr></thead><tbody id="monthly-report-rows"></tbody></table></div>
+        </section>
+        <section class="desk-card report-rooms-card">
+          <div class="desk-card-head"><h2 data-i18n="Бөлмелер бойынша түскен төлем">Бөлмелер бойынша түскен төлем</h2><span class="desk-muted" id="room-payment-total"></span></div>
+          <div class="table-scroll report-table-scroll"><table><thead><tr><th data-i18n="Бөлме">Бөлме</th><th data-i18n="Төлем саны">Төлем саны</th><th data-i18n="Жалпы төлем түсімі">Жалпы төлем түсімі</th><th data-i18n="Сынақ төлемі">Сынақ төлемі</th></tr></thead><tbody id="room-payment-rows"></tbody></table></div>
+          <p class="desk-empty report-empty" id="room-payment-empty" hidden><span data-i18n="Бұл кезеңде төлем жоқ">Бұл кезеңде төлем жоқ</span></p>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script defer src="/static/js/logout.js?v=20261030-3"></script><script defer src="/static/js/portal-nav.js?v=20261031-en1"></script>
+  <script defer src="/static/js/admin-common.js?v=20261031-en1"></script>
+  <script defer src="/static/js/admin-reports.js?v=20261031-en1"></script>
+</body>
+</html>

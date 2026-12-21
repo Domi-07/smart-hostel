@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <script>try{const t=localStorage.getItem('smart-hostel-theme');const l=localStorage.getItem('smart-hostel-language');if(t)document.documentElement.dataset.theme=t;if(l==='ru'||l==='en')document.documentElement.lang=l}catch(e){}</script>
+  <title>QONYS.kz — Студенттер</title><link rel="stylesheet" href="/static/css/portal.css?v=20261030-kazakh2"><link rel="stylesheet" href="/static/css/preferences.css"><script defer src="/static/js/preferences.js?v=20261031-en1"></script>
+  <link rel="stylesheet" href="/static/css/qonys-ui.css?v=20261031-admin-nav1">
+  <link rel="preload" href="/static/fonts/qonys-noto-sans-v2.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/css/typography.css?v=20261030-kazakh2">
+  <link rel="stylesheet" href="/static/css/brand.css?v=20261030-logo1">
+  <link rel="icon" type="image/svg+xml" href="/static/images/qonys-emblem.svg?v=20261030-logo1">
+  <link rel="stylesheet" href="/static/css/application-flow.css?v=20261030-app4">
+</head>
+<body data-portal="admin">
+  <div class="app-shell"><header class="sidebar portal-header"><a class="brand" href="/admin"><span class="brand-icon"><img src="/static/images/qonys-emblem.svg?v=20261030-logo1" alt=""></span><span class="brand-title"><span class="brand-name">QONYS</span><span class="brand-domain">.kz</span></span></a><nav class="sidebar-nav" id="portal-nav"></nav><div class="sidebar-footer"></div></header>
+    <main class="app-main"><header class="topbar"><div><span class="eyebrow" data-i18n="Әкімшілік басқару">Әкімшілік басқару</span><h1 data-i18n="Студенттер">Студенттер</h1><p data-i18n="Тіркелген студенттер мен бөлмелерін қараңыз.">Тіркелген студенттер мен бөлмелерін қараңыз.</p></div></header>
+      <div class="content"><section class="table-card"><div class="table-toolbar"><h2 data-i18n="Студенттер тізімі">Студенттер тізімі</h2><div class="table-filters"><input id="student-search" type="search" placeholder="Аты немесе email бойынша іздеу" data-i18n-placeholder="Аты немесе email бойынша іздеу"><select id="student-room-filter"><option value="all" data-i18n="Барлық студенттер">Барлық студенттер</option><option value="assigned" data-i18n="Бөлме бекітілген">Бөлме бекітілген</option><option value="none" data-i18n="Бөлме бекітілмеген">Бөлме бекітілмеген</option></select></div></div><p id="student-list-message" class="form-message" role="status"></p><div class="table-scroll"><table><thead><tr><th data-i18n="Студент">Студент</th><th>Email</th><th data-i18n="Телефон нөмірі">Телефон нөмірі</th><th data-i18n="Бөлме">Бөлме</th><th data-i18n="Тұру мәртебесі">Тұру мәртебесі</th><th data-i18n="Әрекет">Әрекет</th></tr></thead><tbody id="student-rows"></tbody></table></div></section></div>
+    </main>
+  </div>
+  <div class="modal-overlay" id="evict-modal" hidden><section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="evict-title"><div class="modal-head"><h2 id="evict-title" data-i18n="Тұруды аяқтау">Тұруды аяқтау</h2><button class="icon-button" type="button" data-close-modal aria-label="Жабу">×</button></div><p id="evict-copy"></p><p data-i18n="Студенттің тұруы аяқталып, орын босатылады.">Студенттің тұруы аяқталып, орын босатылады.</p><div class="modal-actions"><button class="button secondary" type="button" data-close-modal data-i18n="Болдырмау">Болдырмау</button><button class="button primary" type="button" id="confirm-evict" data-i18n="Тұруды аяқтау">Тұруды аяқтау</button></div><p id="evict-message" class="form-message" role="status"></p></section></div>
+  <script defer src="/static/js/logout.js?v=20261030-3"></script><script defer src="/static/js/portal-nav.js?v=20261031-en1"></script><script defer src="/static/js/admin-common.js?v=20261031-en1"></script><script defer src="/static/js/admin-students.js?v=20261030-3"></script>
+<script defer src="/static/js/modal-accessibility.js?v=20261030-3"></script></body></html>

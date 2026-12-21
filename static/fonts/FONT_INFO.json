@@ -1,0 +1,40 @@
+{
+  "font": "Noto Sans",
+  "css_family": "Qonys Sans",
+  "weights": [
+    100,
+    900
+  ],
+  "kazakh_glyphs_verified": [
+    "Ә",
+    "ә",
+    "Ғ",
+    "ғ",
+    "Қ",
+    "қ",
+    "Ң",
+    "ң",
+    "Ө",
+    "ө",
+    "Ұ",
+    "ұ",
+    "Ү",
+    "ү",
+    "Һ",
+    "һ",
+    "І",
+    "і"
+  ],
+  "verified_weights": [
+    400,
+    500,
+    600,
+    700,
+    800
+  ],
+  "russian_glyphs_verified": 66,
+  "woff2_bytes": 888860,
+  "sha256": "771b75495573c6d03cd674a3778e58438f373e76167aa7fcd95e092dba88cc82",
+  "source": "https://github.com/google/fonts/tree/main/ofl/notosans",
+  "license": "SIL Open Font License 1.1 (NotoSans-OFL.txt)"
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <script>try{const t=localStorage.getItem('smart-hostel-theme');const l=localStorage.getItem('smart-hostel-language');if(t)document.documentElement.dataset.theme=t;if(l==='ru'||l==='en')document.documentElement.lang=l}catch(e){}</script>
+  <title>QONYS.kz — Төлем</title>
+  <link rel="stylesheet" href="/static/css/portal.css?v=20261030-kazakh2"><link rel="stylesheet" href="/static/css/preferences.css">
+  <script defer src="/static/js/preferences.js?v=20261031-en1"></script>
+  <link rel="stylesheet" href="/static/css/qonys-ui.css?v=20261030-4">
+  <link rel="preload" href="/static/fonts/qonys-noto-sans-v2.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/css/typography.css?v=20261030-kazakh2">
+  <link rel="stylesheet" href="/static/css/brand.css?v=20261030-logo1">
+  <link rel="icon" type="image/svg+xml" href="/static/images/qonys-emblem.svg?v=20261030-logo1">
+  <link rel="stylesheet" href="/static/css/application-flow.css?v=20261030-app4">
+</head>
+<body class="payment-page" data-portal="student">
+  <header class="payment-topbar no-print"><a class="brand" href="/student"><span class="brand-icon"><img src="/static/images/qonys-emblem.svg?v=20261030-logo1" alt=""></span><span class="brand-title"><span class="brand-name">QONYS</span><span class="brand-domain">.kz</span></span></a><nav class="landing-nav payment-nav" aria-label="Негізгі навигация"><a href="/student">Кабинет</a><a href="/dormitories">Жатақханалар</a><a href="/student/payments" class="active" aria-current="page">Төлемдер</a><a href="/student/notifications">Хабарламалар</a><a href="/student-profile">Профиль</a></nav><div class="sidebar-footer"></div></header>
+  <main class="payment-layout">
+    <section class="payment-summary">
+      <span class="eyebrow" data-i18n="Қауіпсіз төлем">Қауіпсіз төлем</span>
+      <h1 data-i18n="Жатақхана төлемі">Жатақхана төлемі</h1>
+      <p data-i18n="Төлем сомасы бөлмені таңдағанда бекітілген баға мен жеңілдік бойынша есептелді.">Төлем сомасы бөлмені таңдағанда бекітілген баға мен жеңілдік бойынша есептелді.</p>
+      <p id="payment-rate-breakdown" class="rate-breakdown"></p><div class="payment-summary-amount" id="amount">Жүктелуде...</div>
+      <div class="receipt-lines">
+        <div class="receipt-line"><span data-i18n="Бөлме">Бөлме</span><strong id="room-number">—</strong></div>
+        <div class="receipt-line"><span data-i18n="Қабат">Қабат</span><strong id="room-floor">—</strong></div>
+      </div>
+      <p class="payment-security-note" data-i18n="Карта деректері сақталмайды. Қазіргі sandbox ортасында нақты ақша алынбайды.">Карта деректері сақталмайды. Қазіргі sandbox ортасында нақты ақша алынбайды.</p>
+      <a class="button secondary" href="/student" data-i18n="Жеке кабинетке қайту">Жеке кабинетке қайту</a>
+    </section>
+    <section class="card-form-panel">
+      <div id="payment-entry">
+        <div class="card-preview" aria-hidden="true">
+          <span class="card-preview-brand" id="card-brand-preview">CARD</span>
+          <strong class="card-preview-number" id="card-number-preview">•••• •••• •••• ••••</strong>
+          <div class="card-preview-footer"><span id="card-holder-preview">CARD HOLDER</span><span id="card-expiry-preview">MM/YY</span></div>
+        </div>
+        <form id="payment-form" autocomplete="on">
+          <div class="payment-fields">
+            <label class="field wide" for="card-number" data-i18n="Карта нөмірі">Карта нөмірі
+              <input id="card-number" name="cc-number" inputmode="numeric" autocomplete="cc-number" maxlength="23" placeholder="0000 0000 0000 0000" required>
+            </label>
+            <label class="field wide" for="card-holder" data-i18n="Карта иесі">Карта иесі
+              <input id="card-holder" name="cc-name" autocomplete="cc-name" maxlength="120" placeholder="CARD HOLDER" required>
+            </label>
+            <label class="field" for="card-expiry" data-i18n="Жарамдылық мерзімі">Жарамдылық мерзімі
+              <input id="card-expiry" name="cc-exp" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="MM/YY" required>
+            </label>
+            <label class="field" for="card-cvv" data-i18n="Қауіпсіздік коды">Қауіпсіздік коды
+              <input id="card-cvv" name="cc-csc" type="password" inputmode="numeric" autocomplete="cc-csc" minlength="3" maxlength="4" placeholder="•••" required>
+            </label>
+          </div>
+          <button class="button primary full-width" id="pay-button" type="submit">Төлем жасау</button>
+          <p id="payment-message" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <section class="payment-success" id="payment-success" hidden aria-live="polite">
+        <span class="success-mark" aria-hidden="true">✓</span>
+        <h2 data-i18n="Төлем сәтті өтті">Төлем сәтті өтті</h2>
+        <p id="success-details"></p>
+        <div class="form-actions"><a class="button primary" id="receipt-link" href="#" data-i18n="Чекті ашу">Чекті ашу</a><a class="button secondary" href="/student" data-i18n="Жеке кабинетке қайту">Жеке кабинетке қайту</a></div>
+      </section>
+    </section>
+  </main>
+  <script defer src="/static/js/logout.js?v=20261030-3"></script><script defer src="/static/js/portal-nav.js?v=20261031-en1"></script><script defer src="/static/js/payment.js?v=20261030-app5"></script>
+</body>
+</html>

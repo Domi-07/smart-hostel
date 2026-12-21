@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>try{const t=localStorage.getItem('smart-hostel-theme');const l=localStorage.getItem('smart-hostel-language');if(t)document.documentElement.dataset.theme=t;if(l==='ru'||l==='en')document.documentElement.lang=l}catch(e){}
+</script>
+  <title data-i18n="QONYS.kz — Өтініштер">QONYS.kz — Өтініштер</title><link rel="stylesheet" href="/static/css/portal.css?v=20261030-kazakh2"><link rel="stylesheet" href="/static/css/preferences.css">
+<script defer src="/static/js/preferences.js?v=20261031-en1">
+</script>
+  <link rel="stylesheet" href="/static/css/qonys-ui.css?v=20261031-admin-nav1">
+  <link rel="preload" href="/static/fonts/qonys-noto-sans-v2.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/css/typography.css?v=20261030-kazakh2">
+  <link rel="stylesheet" href="/static/css/brand.css?v=20261030-logo1">
+  <link rel="icon" type="image/svg+xml" href="/static/images/qonys-emblem.svg?v=20261030-logo1">
+  <link rel="stylesheet" href="/static/css/application-flow.css?v=20261030-app4">
+<link rel="stylesheet" href="/static/css/panel-refresh.css?v=20261030-panels6"><link rel="stylesheet" href="/static/css/admin-panel.css?v=20261030-approvals4"></head>
+<body class="desk-page admin-applications-page" data-portal="admin"><a class="desk-skip" href="#admin-workspace"><span data-i18n="Мазмұнға өту">Мазмұнға өту</span></a>
+<div class="app-shell">
+<header class="sidebar portal-header">
+      <a class="brand" href="/admin"><span class="brand-icon"><img src="/static/images/qonys-emblem.svg?v=20261030-logo1" alt=""></span><span class="brand-title"><span class="brand-name">QONYS</span><span class="brand-domain">.kz</span></span></a>
+<nav class="sidebar-nav" id="portal-nav" aria-label="Навигация"><a class="nav-link active" href="/admin" data-route="/admin">Шолу</a><a class="nav-link" href="/admin/rooms" data-route="/admin/rooms">Бөлмелер</a><a class="nav-link" href="/admin/students" data-route="/admin/students">Студенттер</a><a class="nav-link" href="/admin/applications" data-route="/admin/applications">Өтініштер</a><a class="nav-link" href="/admin/payments" data-route="/admin/payments">Төлемдер</a>
+</nav>
+<div class="sidebar-footer">
+</div>
+</header>
+<main class="app-main" id="admin-workspace">
+<header class="topbar desk-heading">
+<div><span class="eyebrow" id="admin-date"><span data-i18n="Әкімші панелі">Әкімші панелі</span></span>
+<h1><span data-i18n="Өтініштер">Өтініштер</span>
+</h1>
+<p><span data-i18n="Құжаттарды тексеріп, студенттің бөлме таңдауына рұқсат беріңіз.">Құжаттарды тексеріп, студенттің бөлме таңдауына рұқсат беріңіз.</span>
+</p>
+</div><a class="button secondary small" href="/admin"><span data-i18n="Шолуға оралу">Шолуға оралу</span></a>
+</header>
+<div class="content desk-content" id="admin-desk" aria-busy="true">
+<p class="desk-error" id="application-error" role="alert" hidden>
+</p>
+<p class="admin-desk-notice" id="application-notice" role="status" hidden>
+</p>
+<section class="desk-card admin-desk-toolbar">
+<div class="desk-card-body">
+<div class="desk-filters">
+<label class="admin-desk-search"><span data-i18n="Өтініштерден іздеу">Өтініштерден іздеу</span><input id="application-search" type="search" placeholder="Аты-жөні, email немесе ЖСН" data-i18n-placeholder="Аты-жөні, email немесе ЖСН">
+</label>
+<label><span data-i18n="Мәртебе">Мәртебе</span><select id="application-status-filter"><option value="pending" data-i18n="Қарауды күтеді">Қарауды күтеді</option><option value="all" data-i18n="Барлық мәртебе">Барлық мәртебе</option><option value="approved" data-i18n="Бөлме таңдауын күтеді">Бөлме таңдауын күтеді</option><option value="rejected" data-i18n="Қабылданбады">Қабылданбады</option><option value="used" data-i18n="Орналастырылды">Орналастырылды</option></select>
+</label><button class="button secondary small" type="button" id="reload-applications"><span data-i18n="Жаңарту">Жаңарту</span></button>
+</div><span class="desk-muted" id="application-count" aria-live="polite"></span>
+</div>
+</section>
+<div class="admin-desk-review-grid">
+<section class="desk-card">
+<div class="desk-card-head">
+<h2><span data-i18n="Өтініштер тізімі">Өтініштер тізімі</span>
+</h2><span id="review-pending-count" class="desk-muted"></span>
+</div>
+<div id="application-list" class="admin-desk-list" aria-label="Өтінішті таңдау" data-i18n-aria-label="Өтінішті таңдау">
+<p class="admin-desk-empty"><span data-i18n="Өтініштер жүктелуде…">Өтініштер жүктелуде…</span>
+</p>
+</div>
+</section>
+<section class="desk-card admin-desk-detail" aria-label="Өтініш туралы" data-i18n-aria-label="Өтініш туралы">
+<div id="selected-detail" class="desk-card-body">
+<p class="desk-muted"><span data-i18n="Қарау үшін тізімнен өтінішті таңдаңыз.">Қарау үшін тізімнен өтінішті таңдаңыз.</span>
+</p>
+</div>
+<form id="decision-form" class="admin-desk-decision" hidden>
+<h3><span data-i18n="Шешім қабылдау">Шешім қабылдау</span>
+</h3>
+<p class="desk-note" id="decision-approval-note"><span data-i18n="Мақұлданғаннан кейін студент бос бөлмені өзі таңдайды. Бұл қадам бөлме бекітпейді.">Мақұлданғаннан кейін студент бос бөлмені өзі таңдайды. Бұл қадам бөлме бекітпейді.</span>
+</p>
+<label class="field"><span data-i18n="Шешім">Шешім</span><select id="decision-status"><option value="approved" data-i18n="Өтінішті мақұлдау">Өтінішті мақұлдау</option><option value="rejected" data-i18n="Өтінішті қабылдамау">Өтінішті қабылдамау</option></select>
+</label>
+<label class="field" id="rejection-reason-wrap" hidden><span data-i18n="Бас тарту себебі">Бас тарту себебі</span><select id="rejection-reason"><option value="" data-i18n="Себепті таңдаңыз">Себепті таңдаңыз</option><option value="additional_documents" data-i18n="Қосымша құжат қажет">Қосымша құжат қажет</option><option value="invalid_document" data-i18n="Құжат дұрыс емес немесе оқылмайды">Құжат дұрыс емес немесе оқылмайды</option><option value="missing_document" data-i18n="Құжат тіркелмеген">Құжат тіркелмеген</option><option value="category_unconfirmed" data-i18n="Санатты растайтын құжат сәйкес емес">Санатты растайтын құжат сәйкес емес</option><option value="other" data-i18n="Басқа себеп">Басқа себеп</option></select></label>
+<label class="field"><span id="comment-label"><span data-i18n="Пікір (міндетті емес)">Пікір (міндетті емес)</span></span><textarea id="decision-comment" rows="3" maxlength="1000" aria-describedby="comment-help"></textarea>
+</label>
+<p class="desk-muted" id="comment-help">
+</p>
+<p class="desk-error" id="decision-error" role="alert" hidden>
+</p>
+<div class="desk-actions"><button class="button primary small" type="submit" id="save-decision"><span data-i18n="Шешімді сақтау">Шешімді сақтау</span></button>
+</div>
+</form>
+</section>
+</div>
+</div>
+</main>
+</div>
+<script defer src="/static/js/logout.js?v=20261030-3">
+</script>
+<script defer src="/static/js/portal-nav.js?v=20261031-en1">
+</script>
+<script defer src="/static/js/panel-common.js?v=20261031-en1">
+</script>
+<script defer src="/static/js/application-review.js?v=20261031-en1">
+</script>
+</body></html>
