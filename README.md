@@ -23,7 +23,8 @@ FastAPI және PostgreSQL негізіндегі жатақхана порта
 8. smoke-tests/phase-4.sql орындаңыз. Қайталанатын email болса, аккаунттарды шешпейінше индексті қоспаңыз.
 9. migrations/004_user_email_casefold.sql орындаңыз.
 10. migrations/005_password_reset.sql орындаңыз.
-11. smoke-tests/phase-5.sql және smoke-tests/phase-6.sql тексерістерін орындаңыз.
+11. migrations/006_application_placement_discounts.sql орындаңыз. Бұл қадам бөлме бағасы мен жеңілдіктерді сақтау үшін қажет.
+12. smoke-tests/phase-5.sql және smoke-tests/phase-6.sql тексерістерін орындаңыз.
 
 Қолданба migration-дарды өздігінен орындамайды. schema.sql бұрыннан кестелері бар дерекқордың құрылымын өзгертпейді; мұндай дерекқорға қолданар алдында оның схемасын салыстырыңыз.
 
