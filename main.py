@@ -589,6 +589,21 @@ def hostel_application_profile(current_user: dict = Depends(require_user)):
     return dict(profile)
 
 
+def _check_application_deadline(connection) -> None:
+    deadline = connection.execute(text("""
+        SELECT setting_value FROM hostel_portal_settings
+        WHERE setting_key = 'application_deadline'
+    """)).scalar_one_or_none()
+    if deadline is None:
+        return
+    try:
+        last_day = date.fromisoformat(deadline)
+    except ValueError as error:
+        raise HTTPException(status_code=503, detail="Өтініш қабылдау мерзімі дұрыс бапталмаған") from error
+    if datetime.now(ZoneInfo("Asia/Qyzylorda")).date() > last_day:
+        raise HTTPException(status_code=409, detail="Өтініш қабылдау мерзімі аяқталды")
+
+
 @applications_router.post("/hostel-applications")
 async def create_hostel_application(request: Request, current_user: dict = Depends(require_user)):
     if current_user["role"] != "student":
@@ -704,6 +719,7 @@ async def create_hostel_application(request: Request, current_user: dict = Depen
             locked_student = connection.execute(text("""
                 SELECT id, room_id FROM students WHERE user_id = :user_id FOR UPDATE
             """), {"user_id": current_user["id"]}).mappings().first()
+            _check_application_deadline(connection)
             if locked_student is None:
                 raise HTTPException(status_code=404, detail="Студент профилі табылмады")
             active_booking = connection.execute(text("""
@@ -772,18 +788,11 @@ async def create_hostel_application(request: Request, current_user: dict = Depen
                          CAST(:documents_json AS JSONB), 'new')
                 """), application_values)
 
-            if core_application and core_application["status"] == "rejected":
-                connection.execute(text("""
-                    UPDATE applications
-                    SET status = 'pending', student_note = '', admin_comment = '',
-                        decided_at = NULL, decided_by = NULL, created_at = NOW()
-                    WHERE id = :application_id
-                """), {"application_id": core_application["id"]})
-            else:
-                connection.execute(text("""
-                    INSERT INTO applications (student_id, status, student_note)
-                    VALUES (:student_id, 'pending', '')
-                """), {"student_id": locked_student["id"]})
+            # Each submission gets its own dated record for monthly reports.
+            connection.execute(text("""
+                INSERT INTO applications (student_id, status, student_note)
+                VALUES (:student_id, 'pending', '')
+            """), {"student_id": locked_student["id"]})
         if previous_application_id:
             shutil.rmtree(APPLICATION_UPLOADS / previous_application_id, ignore_errors=True)
     except IntegrityError as error:
@@ -1761,6 +1770,7 @@ def submit_application(
 ):
     note = body.student_note.strip()
     with engine.begin() as connection:
+        _check_application_deadline(connection)
         student = connection.execute(text("""
             SELECT id, room_id FROM students WHERE user_id = :user_id FOR UPDATE
         """), {"user_id": current_user["id"]}).mappings().first()
@@ -3055,8 +3065,9 @@ def get_hostel_applications(current_user: dict = Depends(require_admin)):
                    a.created_at, a.decided_at, u.full_name, u.email, s.phone, r.room_number,
                    COALESCE(placement.discount_percent, 0) AS discount_percent
             FROM applications a JOIN students s ON s.id = a.student_id
-            JOIN users u ON u.id = s.user_id LEFT JOIN rooms r ON r.id = s.room_id
+            JOIN users u ON u.id = s.user_id
             LEFT JOIN bookings placement ON placement.application_id = a.id
+            LEFT JOIN rooms r ON r.id = placement.room_id
             ORDER BY a.created_at, a.id
         """)).mappings().all()
         rows.extend({**dict(row), "kind": "room", "category_key": "general", "priority_group": 2,
@@ -3187,7 +3198,8 @@ def student_profile_data(current_user: dict = Depends(require_student)):
                 FROM bookings WHERE bookings.student_id = students.id
                 ORDER BY bookings.id DESC LIMIT 1
             ) AS bookings ON TRUE
-            LEFT JOIN rooms ON rooms.id = COALESCE(students.room_id, bookings.room_id)
+            LEFT JOIN rooms ON rooms.id = COALESCE(students.room_id,
+                CASE WHEN bookings.status = 'active' THEN bookings.room_id END)
             LEFT JOIN LATERAL (
                 SELECT status FROM applications WHERE applications.student_id = students.id
                 ORDER BY applications.created_at DESC, applications.id DESC LIMIT 1
